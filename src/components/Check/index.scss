@@ -1,0 +1,29 @@
+.ote-check-group {
+    .ote-check {
+        display: inline-flex;
+        align-items: center;
+
+        &>.ote-check-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 5px;
+            margin-left: 10px;
+            margin-right: 3px;
+            border: 2px solid #007aff;
+            position: relative;
+        }
+
+        &.checked {
+            &>.ote-check-icon::after {
+                color: #007aff;
+                content: "✔";
+                position: absolute;
+                left: 2px;
+                top: -9px;
+                border-radius: 3px;
+                font-size: 22px;
+            }
+        }
+    }
+}

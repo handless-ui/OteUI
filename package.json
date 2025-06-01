@@ -1,0 +1,44 @@
+{
+  "name": "oteui",
+  "version": "0.1.0",
+  "description": "一个基于 Vue 3开发的跨端组件库",
+  "typings": "./types/index.d.ts",
+  "main": "./dist/oteui.umd.cjs",
+  "module": "./dist/oteui.js",
+  "unpkg": "./dist/oteui.iife.js",
+  "jsdelivr": "./dist/oteui.iife.js",
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handless-ui/OteUI.git"
+  },
+  "keywords": [
+    "Vue3",
+    "UI",
+    "handless",
+    "ElementPlus"
+  ],
+  "author": {
+    "name": "zxl20070701",
+    "url": "https://zxl20070701.github.io/notebook/home.html"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/handless-ui/OteUI/issues"
+  },
+  "homepage": "https://github.com/handless-ui/OteUI#readme",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.0",
+    "sass-embedded": "^1.87.0",
+    "vite": "^5.3.4",
+    "vue": "^3.4.34"
+  },
+  "dependencies": {
+    "vue-handless-ui": "^0.2.0"
+  }
+}
