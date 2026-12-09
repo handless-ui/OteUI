@@ -1,7 +1,8 @@
 {
   "name": "oteui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "一个基于 Vue 3开发的跨端组件库",
+  "types": "./types/index.d.ts",
   "typings": "./types/index.d.ts",
   "main": "./dist/oteui.umd.cjs",
   "module": "./dist/oteui.js",
@@ -9,6 +10,8 @@
   "jsdelivr": "./dist/oteui.iife.js",
   "sideEffects": false,
   "scripts": {
+    "docs": "node apis/build.mjs",
+    "docs:dev": "node apis/build.mjs --serve",
     "dev": "vite",
     "build": "vite build"
   },

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装与引入 · OteUI 文档</title>
+<meta name="description" content="OteUI 安装与使用：npm 安装、全局注册、按需引入、主题样式与 TypeScript 配置。">
+<meta name="theme-color" content="#f7f9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=1cabc9ed">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="logo"><img class="brand-logo" src="../assets/img/logo.svg" alt="OteUI"></span>
+      <span class="brand-name">OteUI <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="active">指南</a>
+      <a href="../components/switch.html" class="">组件</a>
+    </nav>
+    <div class="header-right">
+      <span class="header-ver">v0.2.0</span>
+      <a class="btn small ghost" href="https://github.com/handless-ui/OteUI" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class=""><span class="i">00</span>概览</a>
+    <a href="../guide/installation.html" class="active"><span class="i">01</span>安装与引入</a>
+    <a href="../guide/theme.html" class=""><span class="i">02</span>主题定制</a>
+    <a href="../guide/changelog.html" class=""><span class="i">03</span>更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>组件</h5>
+    <a href="../components/switch.html" class=""><span class="i">01</span>Switch 开关</a>
+    <a href="../components/radio.html" class=""><span class="i">02</span>Radio 单选</a>
+    <a href="../components/check.html" class=""><span class="i">03</span>Check 多选</a>
+  </div>
+  <div class="side-foot">
+    <b>跨端组件库</b>
+    基于 Vue 3 与无头内核，附带一套克制的默认主题。可在 H5、WebView 与桌面容器中运行。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="doc-hero">
+  <div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>安装与引入</span></div>
+  <h1>安装与引入</h1>
+  <p>从 npm 安装到主题样式引入，再到按需加载与 TypeScript 配置。跟着做一遍，五分钟内可以跑起来。</p>
+  <div class="tags"><span class="tag-dark">npm</span><span class="tag-dark">Vue 3</span><span class="tag-dark">主题样式</span></div>
+  <span class="wm">01</span>
+</div>
+
+<div class="paper" id="requirements">
+  <h2><span class="idx">01</span>环境要求</h2>
+  <ul>
+    <li>Vue 3.3 及以上。</li>
+    <li>支持标准 DOM 的运行时环境：浏览器、WebView、Electron / Tauri 等桌面容器。</li>
+    <li>构建工具不限：Vite、Webpack、Rspack 或 Nuxt 3 均可。</li>
+    <li>需要同时引入 OteUI 的主题样式文件，否则组件只有结构、没有外观。</li>
+  </ul>
+</div>
+
+<div class="paper" id="install">
+  <h2><span class="idx">02</span>安装</h2>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">terminal</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span># npm
+<span class="ln">2</span>npm install --save oteui
+<span class="ln">3</span>
+<span class="ln">4</span># pnpm
+<span class="ln">5</span>pnpm add oteui
+<span class="ln">6</span>
+<span class="ln">7</span># yarn
+<span class="ln">8</span>yarn add oteui</code></pre>
+</div>
+  <p style="margin-bottom:0">安装包同时会带上无头内核依赖，无需额外安装 <code>vue-handless-ui</code>。</p>
+</div>
+
+<div class="paper" id="global">
+  <h2><span class="idx">03</span>全局注册</h2>
+  <p>在入口文件注册插件，并引入主题样式。此后模板里可以直接使用 <code>&lt;ote-switch&gt;</code>、<code>&lt;ote-radio&gt;</code> 等标签。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">main.ts</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { createApp } from "vue";
+<span class="ln">2</span>import App from "./App.vue";
+<span class="ln">3</span>
+<span class="ln">4</span>import OteUI from "oteui";
+<span class="ln">5</span>// 默认主题：这一行不能省
+<span class="ln">6</span>import "oteui/dist/index.css";
+<span class="ln">7</span>
+<span class="ln">8</span>createApp(App).use(OteUI).mount("#app");</code></pre>
+</div>
+  <div class="note warn">
+    <span class="ic">!</span>
+    <div><h4>index.css 是必需项，不是可选项</h4><p>OteUI 的组件本身不带任何样式，默认主题全部由 <code>oteui/dist/index.css</code> 提供。漏掉这一行，页面上只会剩下没有轨道、没有圆点的空标签。</p></div>
+  </div>
+  <p>不做构建、直接用 <code>&lt;script&gt;</code> 引入时，样式也要单独引入：</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">index.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;!-- 默认主题：必须引入，否则组件没有外观 --&gt;
+<span class="ln">2</span>&lt;link rel="stylesheet" href="https://unpkg.com/oteui/dist/index.css"&gt;
+<span class="ln">3</span>
+<span class="ln">4</span>&lt;!-- Vue 与 OteUI --&gt;
+<span class="ln">5</span>&lt;script src="https://unpkg.com/vue@3.4.34/dist/vue.global.prod.js"&gt;&lt;/script&gt;
+<span class="ln">6</span>&lt;script src="https://unpkg.com/oteui/dist/oteui.iife.js"&gt;&lt;/script&gt;
+<span class="ln">7</span>
+<span class="ln">8</span>&lt;script&gt;
+<span class="ln">9</span>    Vue.createApp(App).use(OteUI.default).mount("#app");
+<span class="ln">10</span>&lt;/script&gt;</code></pre>
+</div>
+  <p style="margin-bottom:0">iife 构建为了开箱即用，在 JS 里内联了一份同样的主题；正式项目仍建议像上面这样独立引入 <code>index.css</code>，覆盖样式与缓存都更好控制。</p>
+</div>
+
+<div class="paper" id="partial">
+  <h2><span class="idx">04</span>按需引入</h2>
+  <p>只使用少量组件时，可以从包入口具名导入，或直接引用单组件路径以减少打包体积。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">Setting.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { OteSwitch } from "oteui";
+<span class="ln">3</span>
+<span class="ln">4</span>const on = ref(true);
+<span class="ln">5</span>&lt;/script&gt;
+<span class="ln">6</span>
+<span class="ln">7</span>&lt;template&gt;
+<span class="ln">8</span>    &lt;ote-switch v-model="on" /&gt;
+<span class="ln">9</span>&lt;/template&gt;</code></pre>
+</div>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">单组件路径</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import OteSwitch from "oteui/src/components/Switch";</code></pre>
+</div>
+  <div class="note">
+    <span class="ic">i</span>
+    <div><h4>样式仍然要引入</h4><p>按需引入只减少 JS 体积，主题样式是独立文件，仍需在入口或页面中 import 一次。</p></div>
+  </div>
+</div>
+
+<div class="paper" id="types">
+  <h2><span class="idx">05</span>TypeScript</h2>
+  <p>包内提供 <code>types/index.d.ts</code>，在 Volar / vue-tsc 环境下模板属性可获得提示。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">tsconfig.json</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>{
+<span class="ln">2</span>  "compilerOptions": {
+<span class="ln">3</span>    "moduleResolution": "bundler",
+<span class="ln">4</span>    "strict": true
+<span class="ln">5</span>  }
+<span class="ln">6</span>}</code></pre>
+</div>
+</div>
+
+<div class="paper" id="cross">
+  <h2><span class="idx">06</span>跨端容器中的注意事项</h2>
+  <ul>
+    <li>组件依赖标准 DOM，不要在非 DOM 渲染器（如小程序自定义渲染层）中直接使用。</li>
+    <li>在 WebView 中注意 <code>viewport</code> 与安全区设置，避免固定定位元素被容器裁切。</li>
+    <li>若容器注入了自己的全局样式，请确保主题样式的引入顺序在重置样式之后。</li>
+    <li>服务端渲染（SSR）时组件本身无副作用，但主题样式需在客户端入口引入。</li>
+  </ul>
+</div>
+
+<div class="paper" id="faq">
+  <h2><span class="idx">07</span>常见问题</h2>
+  <ul>
+    <li><b>组件没有外观？</b> 确认已引入 <code>oteui/dist/index.css</code>。</li>
+    <li><b>和 vue-handless-ui 是什么关系？</b> OteUI 在无头内核之上提供 <code>Ote*</code> 前缀组件与默认主题，交互逻辑与内核一致。</li>
+    <li><b>能只改主色吗？</b> 可以，覆盖对应状态类即可，详见 <a href="theme.html" style="color:var(--violet)">主题定制</a>。</li>
+  </ul>
+  <div class="pager">
+    <a href="../index.html"><span class="dir">← 上一篇</span><span class="name">概览</span></a>
+    <a class="next" href="theme.html"><span class="dir">下一篇 →</span><span class="name">主题定制</span></a>
+  </div>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="logo"><img class="brand-logo" src="../assets/img/logo.svg" alt="OteUI"></span><span class="brand-name">OteUI</span></a>
+      <p>基于 Vue 3 的跨端组件库。默认主题开箱即用，也可以完全换成你自己的设计。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/theme.html">主题定制</a>
+      <a href="../guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/OteUI" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/oteui" target="_blank" rel="noopener">npm</a>
+      <a href="https://github.com/handless-ui/OteUI/issues" target="_blank" rel="noopener">问题反馈</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · MIT License</span>
+    <span>OteUI v0.2.0 · Vue 3</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=1cabc9ed"></script>
+
+
+</body>
+</html>

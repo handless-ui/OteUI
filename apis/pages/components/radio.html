@@ -1,0 +1,140 @@
+<!--meta {"title": "Radio 单选 · OteUI 文档", "desc": "Radio 单选：在一组互斥选项中选择一个。OteRadioGroup 持有值，OteRadio 声明自己的 value；默认主题是图标 + 文字的行内布局，选中时图标中心填蓝。", "section": "components", "demos": true}-->
+<div class="doc-hero">
+  <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Radio 单选</span></div>
+  <h1>Radio<span>单选</span></h1>
+  <p>在一组互斥选项中选择一个。OteRadioGroup 持有值，OteRadio 声明自己的 value；默认主题是图标 + 文字的行内布局，选中时图标中心填蓝。</p>
+  <div class="tags"><span class="tag-dark">v0.1.0</span><span class="tag-dark">v-model</span><span class="tag-dark">组合式</span></div>
+  <span class="wm">02</span>
+</div>
+
+<div class="paper" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="preview-card">
+    <div class="preview-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span class="plain">真实组件 · 默认主题</span></div>
+    <div class="preview-stage">
+      <div class="device">
+  <div class="screen">
+<span class="notch"></span>
+<div class="screen-status"><span>9:41</span><span class="sig"><i></i><i></i><i></i></span></div>
+<div class="screen-appbar"><h4>结算</h4><p>OteRadioGroup · 默认主题</p></div>
+
+<div class="screen-body" data-demo="radio"></div>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="paper" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>用 <code>v-model</code> 绑定状态；下面是当前预览对应的单文件组件。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">radio.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { OteRadioGroup, OteRadio } from "oteui";
+<span class="ln">4</span>import "oteui/dist/index.css";
+<span class="ln">5</span>
+<span class="ln">6</span>const shipping = ref("standard");
+<span class="ln">7</span>&lt;/script&gt;
+<span class="ln">8</span>
+<span class="ln">9</span>&lt;template&gt;
+<span class="ln">10</span>    &lt;ote-radio-group v-model="shipping"&gt;
+<span class="ln">11</span>        &lt;ote-radio value="standard"&gt;标准配送&lt;/ote-radio&gt;
+<span class="ln">12</span>        &lt;ote-radio value="express"&gt;加急配送&lt;/ote-radio&gt;
+<span class="ln">13</span>        &lt;ote-radio value="pickup"&gt;到店自提&lt;/ote-radio&gt;
+<span class="ln">14</span>    &lt;/ote-radio-group&gt;
+<span class="ln">15</span>&lt;/template&gt;</code></pre>
+</div>
+</div>
+
+<div class="paper" id="props">
+  <h2><span class="idx">03</span>Group 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">v-model / modelValue</td><td class="type">string</td><td>—</td><td>当前选中的值，需与某个 OteRadio 的 value 一致。</td></tr>
+<tr><td class="name">update:modelValue</td><td class="type">(value: string) =&gt; void</td><td>—</td><td>选中项变化时触发。</td></tr>
+<tr><td class="name">默认插槽</td><td class="type">slot</td><td>—</td><td>放置若干 OteRadio。</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<div class="paper" id="props-item">
+  <h2><span class="idx">04</span>Item 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">string</td><td>—</td><td>本选项的值，选中时写回 Group 的 modelValue。</td></tr>
+<tr><td class="name">默认插槽</td><td class="type">slot</td><td>—</td><td>选项文案，渲染在图标之后。</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<div class="paper" id="dom">
+  <h2><span class="idx">05</span>渲染结构</h2>
+  <p>组件直接输出 Ote 前缀的自定义标签，状态写在 class 上。覆盖样式时面对的就是这层结构。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-radio-group class="ui-radio-group ote-radio-group"&gt;
+<span class="ln">2</span>    &lt;ui-radio class="ui-radio checked ote-radio" style="cursor: pointer; user-select: none;"&gt;
+<span class="ln">3</span>        &lt;span class="ote-radio-icon"&gt;&lt;/span&gt;标准配送 · 3–5 天
+<span class="ln">4</span>    &lt;/ui-radio&gt;
+<span class="ln">5</span>&lt;/ui-radio-group&gt;</code></pre>
+</div>
+</div>
+
+<div class="paper" id="style">
+  <h2><span class="idx">06</span>默认主题与覆盖</h2>
+  <p>下面是默认主题的核心规则，按需改颜色或尺寸即可。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">radio.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>/* oteui/dist/index.css —— 单选默认主题 */
+<span class="ln">2</span>.ote-radio-group .ote-radio {
+<span class="ln">3</span>    display: inline-flex;
+<span class="ln">4</span>    align-items: center;
+<span class="ln">5</span>}
+<span class="ln">6</span>
+<span class="ln">7</span>.ote-radio-group .ote-radio &gt; .ote-radio-icon {
+<span class="ln">8</span>    box-sizing: content-box;
+<span class="ln">9</span>    flex: none;
+<span class="ln">10</span>    display: inline-flex;
+<span class="ln">11</span>    align-items: center;
+<span class="ln">12</span>    justify-content: center;
+<span class="ln">13</span>    width: 16px;
+<span class="ln">14</span>    height: 16px;
+<span class="ln">15</span>    border-radius: 50%;
+<span class="ln">16</span>    margin-left: 10px;
+<span class="ln">17</span>    margin-right: 3px;
+<span class="ln">18</span>    border: 2px solid #007aff;
+<span class="ln">19</span>    position: relative;
+<span class="ln">20</span>}
+<span class="ln">21</span>
+<span class="ln">22</span>.ote-radio-group .ote-radio.checked &gt; .ote-radio-icon::after {
+<span class="ln">23</span>    content: "";
+<span class="ln">24</span>    width: 10px;
+<span class="ln">25</span>    height: 10px;
+<span class="ln">26</span>    border-radius: 50%;
+<span class="ln">27</span>    background-color: #007aff;
+<span class="ln">28</span>    position: absolute;
+<span class="ln">29</span>    inset: 0;
+<span class="ln">30</span>    margin: auto;
+<span class="ln">31</span>}</code></pre>
+</div>
+</div>
+
+<div class="paper" id="notes">
+  <h2><span class="idx">07</span>注意事项</h2>
+  <div class="note"><span class="ic">i</span><div><h4>必须在 Group 内使用</h4><p>OteRadio 依赖 Group 注入的状态方法。单独使用会拿不到上下文，请在 Group 中组合。</p></div></div>
+  <div class="note"><span class="ic">i</span><div><h4>初始值要对得上</h4><p>modelValue 必须等于某个 OteRadio 的 value：写成不存在的值（例如 "express" 但选项是 standard/express2）时，首屏不会有任何选项被选中，看起来像"初始值没生效"。</p></div></div>
+  <div class="note"><span class="ic">i</span><div><h4>值唯一</h4><p>同一 Group 内不要出现重复 value，否则选中态会同时命中多个选项。</p></div></div>
+</div>
+
+<div class="paper" id="a11y">
+  <h2><span class="idx">08</span>无障碍说明</h2>
+  <div class="note warn"><span class="ic">!</span><div><h4>使用前请了解</h4><p>自定义标签不提供原生 radio 的键盘方向键导航。建议为 Group 补充 role="radiogroup"，在业务层实现键盘切换，或使用原生 input + 同款主题样式。</p></div></div>
+  <div class="pager">
+    <a href="switch.html"><span class="dir">← 上一篇</span><span class="name">Switch 开关</span></a>
+    <a class="next" href="check.html"><span class="dir">下一篇 →</span><span class="name">Check 多选</span></a>
+  </div>
+</div>

@@ -1,0 +1,148 @@
+<!--meta {"title": "主题定制 · OteUI 文档", "desc": "OteUI 主题定制：默认主题（dist/index.css）的构成、引入顺序、状态类覆盖、尺寸调整、scoped 与暗色模式。", "section": "guide", "demos": false}-->
+<div class="doc-hero">
+  <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>主题定制</span></div>
+  <h1>主题定制</h1>
+  <p>默认主题全部写在 <code>oteui/dist/index.css</code> 里，没有运行时注入，也没有 CSS 变量。定制的正确顺序是：先把这份样式引入，再用同名状态类覆盖。</p>
+  <div class="tags"><span class="tag-dark">dist/index.css</span><span class="tag-dark">状态类</span><span class="tag-dark">暗色模式</span></div>
+  <span class="wm">02</span>
+</div>
+
+<div class="paper" id="anatomy">
+  <h2><span class="idx">01</span>默认主题就是一份 CSS 文件</h2>
+  <p>OteUI 的组件只负责结构与状态，外观全部来自 <code>dist/index.css</code>。这份文件只有 2.6 KB，规则集中在三个前缀上，改哪里一目了然。</p>
+  <ul>
+    <li><b><code>.ote-switch</code></b>：40 × 24 的轨道，关闭时灰底，<code>::before</code> 是蓝色填充，<code>::after</code> 是白色滑块。</li>
+    <li><b><code>.ote-radio-icon</code></b>：16 × 16 圆环，<code>.checked</code> 时中心填蓝。</li>
+    <li><b><code>.ote-check-icon</code></b>：16 × 16 圆角方块，<code>.checked</code> 时填充品牌蓝并画出白勾。</li>
+  </ul>
+  <div class="note warn">
+    <span class="ic">!</span>
+    <div><h4>没样式，先查这一步</h4><p>组件自带零样式。页面里组件"看不见"或只剩一个空盒子，第一排查项永远是：<code>oteui/dist/index.css</code> 有没有被引入。</p></div>
+  </div>
+</div>
+
+<div class="paper" id="order">
+  <h2><span class="idx">02</span>引入顺序</h2>
+  <p>默认主题是一份完整的样式表，业务覆盖必须排在它后面，否则会被它盖掉。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">main.ts</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>// 1. 重置
+<span class="ln">2</span>import "normalize.css";
+<span class="ln">3</span>
+<span class="ln">4</span>// 2. 默认主题：必须先引入，否则组件没有任何外观
+<span class="ln">5</span>import "oteui/dist/index.css";
+<span class="ln">6</span>
+<span class="ln">7</span>// 3. 业务覆盖
+<span class="ln">8</span>import "./theme.css";</code></pre>
+</div>
+</div>
+
+<div class="paper" id="color">
+  <h2><span class="idx">03</span>换主色</h2>
+  <p>默认主题用的是写死的 <code>#007aff</code>。要换品牌色，覆盖下面几条状态规则即可，不需要改组件源码。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">theme.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>/* 开关轨道 */
+<span class="ln">2</span>.ote-switch::before {
+<span class="ln">3</span>    background-color: #16a34a;
+<span class="ln">4</span>}
+<span class="ln">5</span>
+<span class="ln">6</span>/* 单选：圆环 + 选中点 */
+<span class="ln">7</span>.ote-radio-group .ote-radio &gt; .ote-radio-icon {
+<span class="ln">8</span>    border-color: #16a34a;
+<span class="ln">9</span>}
+<span class="ln">10</span>
+<span class="ln">11</span>.ote-radio-group .ote-radio.checked &gt; .ote-radio-icon::after {
+<span class="ln">12</span>    background-color: #16a34a;
+<span class="ln">13</span>}
+<span class="ln">14</span>
+<span class="ln">15</span>/* 多选：方块 + 勾 */
+<span class="ln">16</span>.ote-check-group .ote-check &gt; .ote-check-icon {
+<span class="ln">17</span>    border-color: #16a34a;
+<span class="ln">18</span>}
+<span class="ln">19</span>
+<span class="ln">20</span>.ote-check-group .ote-check.checked &gt; .ote-check-icon {
+<span class="ln">21</span>    background-color: #16a34a;      /* 选中底色 */
+<span class="ln">22</span>}</code></pre>
+</div>
+</div>
+
+<div class="paper" id="size">
+  <h2><span class="idx">04</span>改尺寸</h2>
+  <p>开关的尺寸是固定像素。放大时记得同步改滑块位移，否则 <code>.on</code> 状态下滑块会跑到轨道外面。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">theme.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>/* 48 × 28 的开关：滑块位移 = 48 - 28 = 20px */
+<span class="ln">2</span>.ote-switch {
+<span class="ln">3</span>    width: 48px;
+<span class="ln">4</span>    height: 28px;
+<span class="ln">5</span>    border-radius: 14px;
+<span class="ln">6</span>}
+<span class="ln">7</span>
+<span class="ln">8</span>.ote-switch::before {
+<span class="ln">9</span>    height: 30px;
+<span class="ln">10</span>    border-radius: 14px;
+<span class="ln">11</span>}
+<span class="ln">12</span>
+<span class="ln">13</span>.ote-switch::after {
+<span class="ln">14</span>    width: 28px;
+<span class="ln">15</span>    height: 28px;
+<span class="ln">16</span>}
+<span class="ln">17</span>
+<span class="ln">18</span>.ote-switch.on::after {
+<span class="ln">19</span>    left: 20px;
+<span class="ln">20</span>}
+<span class="ln">21</span>
+<span class="ln">22</span>/* 更大的选项图标 */
+<span class="ln">23</span>.ote-radio-group .ote-radio &gt; .ote-radio-icon,
+<span class="ln">24</span>.ote-check-group .ote-check &gt; .ote-check-icon {
+<span class="ln">25</span>    width: 20px;
+<span class="ln">26</span>    height: 20px;
+<span class="ln">27</span>}</code></pre>
+</div>
+</div>
+
+<div class="paper" id="scoped">
+  <h2><span class="idx">05</span>在 scoped 样式里覆盖</h2>
+  <p>状态类与伪元素挂在子组件根元素上，scoped 样式可以直接命中；要改图标这类内部结构时，才需要 <code>:deep()</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">Setting.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;style scoped&gt;
+<span class="ln">2</span>/* 根元素上的伪元素：不需要穿透 */
+<span class="ln">3</span>.ote-switch.on::after {
+<span class="ln">4</span>    left: 20px;
+<span class="ln">5</span>}
+<span class="ln">6</span>
+<span class="ln">7</span>/* 子组件内部结构：需要穿透 */
+<span class="ln">8</span>:deep(.ote-radio-group .ote-radio &gt; .ote-radio-icon) {
+<span class="ln">9</span>    width: 20px;
+<span class="ln">10</span>    height: 20px;
+<span class="ln">11</span>}
+<span class="ln">12</span>&lt;/style&gt;</code></pre>
+</div>
+</div>
+
+<div class="paper" id="dark">
+  <h2><span class="idx">06</span>暗色模式</h2>
+  <p>默认主题没有内建暗色。做法是给根节点加一个属性，在这套属性下重写同样的规则。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">dark.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>html[data-theme="dark"] .ote-switch {
+<span class="ln">2</span>    border-color: #2a3449;
+<span class="ln">3</span>    background-color: #0f1524;
+<span class="ln">4</span>}
+<span class="ln">5</span>
+<span class="ln">6</span>html[data-theme="dark"] .ote-switch.off {
+<span class="ln">7</span>    background-color: #0f1524;
+<span class="ln">8</span>}
+<span class="ln">9</span>
+<span class="ln">10</span>html[data-theme="dark"] .ote-radio-group .ote-radio,
+<span class="ln">11</span>html[data-theme="dark"] .ote-check-group .ote-check {
+<span class="ln">12</span>    color: #dbe4f5;
+<span class="ln">13</span>}</code></pre>
+</div>
+  <div class="pager">
+    <a href="installation.html"><span class="dir">← 上一篇</span><span class="name">安装与引入</span></a>
+    <a class="next" href="changelog.html"><span class="dir">下一篇 →</span><span class="name">更新日志</span></a>
+  </div>
+</div>

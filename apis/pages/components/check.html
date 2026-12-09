@@ -1,0 +1,144 @@
+<!--meta {"title": "Check 多选 · OteUI 文档", "desc": "Check 多选：在若干选项中自由选择多个。OteCheckGroup 维护字符串数组，OteCheck 声明自己的 value；默认主题在方形图标里画出白色勾表示选中。", "section": "components", "demos": true}-->
+<div class="doc-hero">
+  <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Check 多选</span></div>
+  <h1>Check<span>多选</span></h1>
+  <p>在若干选项中自由选择多个。OteCheckGroup 维护字符串数组，OteCheck 声明自己的 value；默认主题在方形图标里画出白色勾表示选中。</p>
+  <div class="tags"><span class="tag-dark">v0.1.0</span><span class="tag-dark">数组 v-model</span><span class="tag-dark">组合式</span></div>
+  <span class="wm">03</span>
+</div>
+
+<div class="paper" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="preview-card">
+    <div class="preview-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span class="plain">真实组件 · 默认主题</span></div>
+    <div class="preview-stage">
+      <div class="device">
+  <div class="screen">
+<span class="notch"></span>
+<div class="screen-status"><span>9:41</span><span class="sig"><i></i><i></i><i></i></span></div>
+<div class="screen-appbar"><h4>个性化</h4><p>OteCheckGroup · 默认主题</p></div>
+
+<div class="screen-body" data-demo="check"></div>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="paper" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>用 <code>v-model</code> 绑定状态；下面是当前预览对应的单文件组件。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">check.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { OteCheckGroup, OteCheck } from "oteui";
+<span class="ln">4</span>import "oteui/dist/index.css";
+<span class="ln">5</span>
+<span class="ln">6</span>const interests = ref(["tech"]);
+<span class="ln">7</span>&lt;/script&gt;
+<span class="ln">8</span>
+<span class="ln">9</span>&lt;template&gt;
+<span class="ln">10</span>    &lt;ote-check-group v-model="interests"&gt;
+<span class="ln">11</span>        &lt;ote-check value="tech"&gt;科技&lt;/ote-check&gt;
+<span class="ln">12</span>        &lt;ote-check value="design"&gt;设计&lt;/ote-check&gt;
+<span class="ln">13</span>        &lt;ote-check value="reading"&gt;阅读&lt;/ote-check&gt;
+<span class="ln">14</span>    &lt;/ote-check-group&gt;
+<span class="ln">15</span>&lt;/template&gt;</code></pre>
+</div>
+</div>
+
+<div class="paper" id="props">
+  <h2><span class="idx">03</span>Group 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">v-model / modelValue</td><td class="type">string[]</td><td>[]</td><td>当前选中的值集合。</td></tr>
+<tr><td class="name">update:modelValue</td><td class="type">(value: string[]) =&gt; void</td><td>—</td><td>任一选项变化时触发，参数为新数组。</td></tr>
+<tr><td class="name">默认插槽</td><td class="type">slot</td><td>—</td><td>放置若干 OteCheck。</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<div class="paper" id="props-item">
+  <h2><span class="idx">04</span>Item 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">string</td><td>—</td><td>本选项的值，点击时加入或移出数组。</td></tr>
+<tr><td class="name">默认插槽</td><td class="type">slot</td><td>—</td><td>选项文案，渲染在图标之后。</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<div class="paper" id="dom">
+  <h2><span class="idx">05</span>渲染结构</h2>
+  <p>组件直接输出 Ote 前缀的自定义标签，状态写在 class 上。覆盖样式时面对的就是这层结构。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-check-group class="ui-check-group ote-check-group"&gt;
+<span class="ln">2</span>    &lt;ui-check class="ui-check checked ote-check" style="cursor: pointer; user-select: none;"&gt;
+<span class="ln">3</span>        &lt;span class="ote-check-icon"&gt;&lt;/span&gt;科技
+<span class="ln">4</span>    &lt;/ui-check&gt;
+<span class="ln">5</span>&lt;/ui-check-group&gt;</code></pre>
+</div>
+</div>
+
+<div class="paper" id="style">
+  <h2><span class="idx">06</span>默认主题与覆盖</h2>
+  <p>下面是默认主题的核心规则，按需改颜色或尺寸即可。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">check.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>/* oteui/dist/index.css —— 多选默认主题 */
+<span class="ln">2</span>.ote-check-group .ote-check {
+<span class="ln">3</span>    display: inline-flex;
+<span class="ln">4</span>    align-items: center;
+<span class="ln">5</span>}
+<span class="ln">6</span>
+<span class="ln">7</span>.ote-check-group .ote-check &gt; .ote-check-icon {
+<span class="ln">8</span>    box-sizing: content-box;
+<span class="ln">9</span>    flex: none;
+<span class="ln">10</span>    display: inline-block;
+<span class="ln">11</span>    width: 16px;
+<span class="ln">12</span>    height: 16px;
+<span class="ln">13</span>    border-radius: 5px;
+<span class="ln">14</span>    margin-left: 10px;
+<span class="ln">15</span>    margin-right: 3px;
+<span class="ln">16</span>    border: 2px solid #007aff;
+<span class="ln">17</span>    position: relative;
+<span class="ln">18</span>}
+<span class="ln">19</span>
+<span class="ln">20</span>.ote-check-group .ote-check.checked &gt; .ote-check-icon {
+<span class="ln">21</span>    background-color: #007aff;
+<span class="ln">22</span>}
+<span class="ln">23</span>
+<span class="ln">24</span>/* 勾是画出来的：两条 border 旋转，不依赖字体 */
+<span class="ln">25</span>.ote-check-group .ote-check.checked &gt; .ote-check-icon::after {
+<span class="ln">26</span>    content: "";
+<span class="ln">27</span>    position: absolute;
+<span class="ln">28</span>    top: 50%;
+<span class="ln">29</span>    left: 50%;
+<span class="ln">30</span>    width: 7px;
+<span class="ln">31</span>    height: 4px;
+<span class="ln">32</span>    border-left: 2px solid #fff;
+<span class="ln">33</span>    border-bottom: 2px solid #fff;
+<span class="ln">34</span>    transform: translate(-50%, -60%) rotate(-45deg);
+<span class="ln">35</span>}</code></pre>
+</div>
+</div>
+
+<div class="paper" id="notes">
+  <h2><span class="idx">07</span>注意事项</h2>
+  <div class="note"><span class="ic">i</span><div><h4>数组会被就地修改</h4><p>Group 内部会对传入数组执行 splice / push 后再更新。请把 v-model 绑定到独立数组，不要跨组件共享同一实例。</p></div></div>
+  <div class="note"><span class="ic">i</span><div><h4>顺序不稳定</h4><p>选中的值按点击顺序增减，若业务需要固定顺序，请在提交时自行排序。</p></div></div>
+  <div class="note"><span class="ic">i</span><div><h4>空数组合法</h4><p>初始不选任何项时传 [] 即可。</p></div></div>
+</div>
+
+<div class="paper" id="a11y">
+  <h2><span class="idx">08</span>无障碍说明</h2>
+  <div class="note warn"><span class="ic">!</span><div><h4>使用前请了解</h4><p>与单选一致，自定义标签缺少原生 checkbox 语义与 Space 键切换。可在封装层补充 aria-checked 与键盘处理，或使用原生 input + 主题类。</p></div></div>
+  <div class="pager">
+    <a href="radio.html"><span class="dir">← 上一篇</span><span class="name">Radio 单选</span></a>
+    <a class="next" href="{{base}}guide/changelog.html"><span class="dir">下一篇 →</span><span class="name">更新日志</span></a>
+  </div>
+</div>

@@ -5,13 +5,15 @@ import "./index.scss"
 
 export let OteCheckGroup = defineComponent({
     name: "OteCheckGroup",
+    inheritAttrs: false,
     components: {
         UiCheckGroup
     },
-    setup(_, { slots }) {
+    setup(_, { slots, attrs }) {
         return () => {
             return h(UiCheckGroup, {
-                class: "ote-check-group"
+                ...attrs,
+                class: ["ote-check-group", attrs.class]
             }, {
                 default: () => [renderSlot(slots, "default", {})]
             })
@@ -21,13 +23,15 @@ export let OteCheckGroup = defineComponent({
 
 export let OteCheck = defineComponent({
     name: "OteCheck",
+    inheritAttrs: false,
     components: {
         UiCheck
     },
-    setup(_, { slots }) {
+    setup(_, { slots, attrs }) {
         return () => {
             return h(UiCheck, {
-                class: "ote-check"
+                ...attrs,
+                class: ["ote-check", attrs.class]
             }, {
                 default: () => [h("span", {
                     class: "ote-check-icon"

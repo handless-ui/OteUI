@@ -4,7 +4,12 @@
         align-items: center;
 
         &>.ote-radio-icon {
-            display: inline-block;
+            /* 固定尺寸，不随全局 box-sizing 变化 */
+            box-sizing: content-box;
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             width: 16px;
             height: 16px;
             border-radius: 50%;
@@ -16,15 +21,15 @@
 
         &.checked {
             &>.ote-radio-icon::after {
-                background-color: #007aff;
-                content: " ";
+                content: "";
                 width: 10px;
                 height: 10px;
-                position: absolute;
-                left: 3px;
-                top: 3px;
                 border-radius: 50%;
-                font-size: 22px;
+                background-color: #007aff;
+                /* 用 inset + margin 居中，不依赖内容盒的具体像素 */
+                position: absolute;
+                inset: 0;
+                margin: auto;
             }
         }
     }

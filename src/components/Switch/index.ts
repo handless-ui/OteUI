@@ -4,13 +4,15 @@ import "./index.scss"
 
 export let OteSwitch = defineComponent({
     name: "OteSwitch",
+    inheritAttrs: false,
     components: {
         UiSwitch
     },
-    setup() {
+    setup(_, { attrs }) {
         return () => {
             return h(UiSwitch, {
-                class: "ote-switch"
+                ...attrs,
+                class: ["ote-switch", attrs.class]
             }, {
                 default: () => []
             })

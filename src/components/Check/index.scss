@@ -4,6 +4,9 @@
         align-items: center;
 
         &>.ote-check-icon {
+            /* 固定尺寸，不随全局 box-sizing 变化 */
+            box-sizing: content-box;
+            flex: none;
             display: inline-block;
             width: 16px;
             height: 16px;
@@ -15,14 +18,21 @@
         }
 
         &.checked {
-            &>.ote-check-icon::after {
-                color: #007aff;
-                content: "✔";
-                position: absolute;
-                left: 2px;
-                top: -9px;
-                border-radius: 3px;
-                font-size: 22px;
+            &>.ote-check-icon {
+                background-color: #007aff;
+
+                /* 用两条 border 画勾：不依赖字体，任何环境下位置都一致 */
+                &::after {
+                    content: "";
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    width: 7px;
+                    height: 4px;
+                    border-left: 2px solid #fff;
+                    border-bottom: 2px solid #fff;
+                    transform: translate(-50%, -60%) rotate(-45deg);
+                }
             }
         }
     }

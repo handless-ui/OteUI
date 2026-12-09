@@ -5,3 +5,14 @@ v0.1.0:
         1、单选 RadioGroup、Radio
         2、多选 CheckGroup、Check
         3、开关 Switch
+v0.2.0:
+    date:2026-12-09
+    changes:
+      - 修改bug
+        1、修复Radio选中点偏移、被圆角边框裁成月牙的问题
+        2、修复Check勾选标记超出图标范围的问题
+        3、修复Switch关闭状态看不到轨道的问题
+      - 优化改造
+        1、优化types等相关定义
+        2、尺寸改用content-box，不再受宿主全局box-sizing影响
+        3、封装组件显式透传attrs，与无头内核的class合并更明确

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · OteUI 文档</title>
+<meta name="description" content="OteUI 版本更新记录。">
+<meta name="theme-color" content="#f7f9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=1cabc9ed">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="logo"><img class="brand-logo" src="../assets/img/logo.svg" alt="OteUI"></span>
+      <span class="brand-name">OteUI <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="active">指南</a>
+      <a href="../components/switch.html" class="">组件</a>
+    </nav>
+    <div class="header-right">
+      <span class="header-ver">v0.2.0</span>
+      <a class="btn small ghost" href="https://github.com/handless-ui/OteUI" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class=""><span class="i">00</span>概览</a>
+    <a href="../guide/installation.html" class=""><span class="i">01</span>安装与引入</a>
+    <a href="../guide/theme.html" class=""><span class="i">02</span>主题定制</a>
+    <a href="../guide/changelog.html" class="active"><span class="i">03</span>更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>组件</h5>
+    <a href="../components/switch.html" class=""><span class="i">01</span>Switch 开关</a>
+    <a href="../components/radio.html" class=""><span class="i">02</span>Radio 单选</a>
+    <a href="../components/check.html" class=""><span class="i">03</span>Check 多选</a>
+  </div>
+  <div class="side-foot">
+    <b>跨端组件库</b>
+    基于 Vue 3 与无头内核，附带一套克制的默认主题。可在 H5、WebView 与桌面容器中运行。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="doc-hero">
+  <div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>更新日志</span></div>
+  <h1>更新日志</h1>
+  <p>已经发布的版本记录。组件新增与行为调整都在这里。</p>
+  <div class="tags"><span class="tag-dark">CHANGELOG</span></div>
+  <span class="wm">03</span>
+</div>
+
+<div class="paper">
+  <div class="release">
+    <div><span class="ver">v0.2.0</span><span class="rel-status released">已发布</span></div>
+    <div>
+      <ul>
+        <li>修复 Radio 选中点偏移、被圆角边框裁成月牙；Check 勾选标记超出图标范围；Switch 关闭态看不到轨道。</li>
+        <li>完善 TypeScript 类型定义；尺寸改用 <code>content-box</code>，不再受宿主全局 <code>box-sizing</code> 影响；组件显式透传 attrs，与无头内核 class 合并更明确。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="release">
+    <div><span class="ver">v0.1.0</span><span class="rel-status released">已发布</span></div>
+    <div>
+      <ul>
+        <li>初始化版本，发布三个核心组件：<b>OteRadioGroup / OteRadio</b>、<b>OteCheckGroup / OteCheck</b>、<b>OteSwitch</b>。</li>
+        <li>提供默认主题样式，安装后即可获得统一外观。</li>
+        <li>基于无头内核实现交互，保留完全自定义的能力。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pager">
+    <a href="theme.html"><span class="dir">← 上一篇</span><span class="name">主题定制</span></a>
+    <a class="next" href="../components/switch.html"><span class="dir">下一篇 →</span><span class="name">Switch 开关</span></a>
+  </div>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="logo"><img class="brand-logo" src="../assets/img/logo.svg" alt="OteUI"></span><span class="brand-name">OteUI</span></a>
+      <p>基于 Vue 3 的跨端组件库。默认主题开箱即用，也可以完全换成你自己的设计。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/theme.html">主题定制</a>
+      <a href="../guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/OteUI" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/oteui" target="_blank" rel="noopener">npm</a>
+      <a href="https://github.com/handless-ui/OteUI/issues" target="_blank" rel="noopener">问题反馈</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · MIT License</span>
+    <span>OteUI v0.2.0 · Vue 3</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=1cabc9ed"></script>
+
+
+</body>
+</html>

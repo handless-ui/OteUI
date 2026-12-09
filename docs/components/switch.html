@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch 开关 · OteUI 文档</title>
+<meta name="description" content="Switch 开关：开关用于在两个互斥状态之间切换。默认主题是一条 40 × 24 的轨道：关闭时是灰色轨道，打开时填充 #007aff，白色滑块停在右侧。">
+<meta name="theme-color" content="#f7f9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236c5ce7'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=1cabc9ed">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="logo"><img class="brand-logo" src="../assets/img/logo.svg" alt="OteUI"></span>
+      <span class="brand-name">OteUI <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="header-right">
+      <span class="header-ver">v0.2.0</span>
+      <a class="btn small ghost" href="https://github.com/handless-ui/OteUI" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="sidebar">
+  <div class="side-group">
+    <h5>开始</h5>
+    <a href="../index.html" class=""><span class="i">00</span>概览</a>
+    <a href="../guide/installation.html" class=""><span class="i">01</span>安装与引入</a>
+    <a href="../guide/theme.html" class=""><span class="i">02</span>主题定制</a>
+    <a href="../guide/changelog.html" class=""><span class="i">03</span>更新日志</a>
+  </div>
+  <div class="side-group">
+    <h5>组件</h5>
+    <a href="../components/switch.html" class="active"><span class="i">01</span>Switch 开关</a>
+    <a href="../components/radio.html" class=""><span class="i">02</span>Radio 单选</a>
+    <a href="../components/check.html" class=""><span class="i">03</span>Check 多选</a>
+  </div>
+  <div class="side-foot">
+    <b>跨端组件库</b>
+    基于 Vue 3 与无头内核，附带一套克制的默认主题。可在 H5、WebView 与桌面容器中运行。
+  </div>
+</aside>
+
+<main class="doc-main" id="main">
+<div class="doc-hero">
+  <div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Switch 开关</span></div>
+  <h1>Switch<span>开关</span></h1>
+  <p>开关用于在两个互斥状态之间切换。默认主题是一条 40 × 24 的轨道：关闭时是灰色轨道，打开时填充 #007aff，白色滑块停在右侧。</p>
+  <div class="tags"><span class="tag-dark">v0.1.0</span><span class="tag-dark">v-model</span><span class="tag-dark">默认主题</span></div>
+  <span class="wm">01</span>
+</div>
+
+<div class="paper" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="preview-card">
+    <div class="preview-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span class="plain">真实组件 · 默认主题</span></div>
+    <div class="preview-stage">
+      <div class="device">
+  <div class="screen">
+<span class="notch"></span>
+<div class="screen-status"><span>9:41</span><span class="sig"><i></i><i></i><i></i></span></div>
+<div class="screen-appbar"><h4>偏好设置</h4><p>OteSwitch · 默认主题</p></div>
+
+<div class="screen-body" data-demo="switch"></div>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+<div class="paper" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>用 <code>v-model</code> 绑定状态；下面是当前预览对应的单文件组件。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">switch.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { OteSwitch } from "oteui";
+<span class="ln">4</span>import "oteui/dist/index.css";
+<span class="ln">5</span>
+<span class="ln">6</span>const on = ref(true);
+<span class="ln">7</span>&lt;/script&gt;
+<span class="ln">8</span>
+<span class="ln">9</span>&lt;template&gt;
+<span class="ln">10</span>    &lt;ote-switch v-model="on" /&gt;
+<span class="ln">11</span>&lt;/template&gt;</code></pre>
+</div>
+</div>
+
+<div class="paper" id="props">
+  <h2><span class="idx">03</span>属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">v-model / modelValue</td><td class="type">boolean</td><td>false</td><td>开关状态，支持双向绑定。</td></tr>
+<tr><td class="name">update:modelValue</td><td class="type">(value: boolean) =&gt; void</td><td>—</td><td>切换后触发，v-model 自动接收。</td></tr>
+<tr><td class="name">class / style</td><td class="type">string</td><td>—</td><td>合并到根元素 ui-switch 上，可用于覆盖默认主题。</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+
+
+<div class="paper" id="dom">
+  <h2><span class="idx">04</span>渲染结构</h2>
+  <p>组件直接输出 Ote 前缀的自定义标签，状态写在 class 上。覆盖样式时面对的就是这层结构。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-switch class="ui-switch on ote-switch" style="cursor: pointer; user-select: none;"&gt;&lt;/ui-switch&gt;</code></pre>
+</div>
+</div>
+
+<div class="paper" id="style">
+  <h2><span class="idx">05</span>默认主题与覆盖</h2>
+  <p>下面是默认主题的核心规则，按需改颜色或尺寸即可。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">switch.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>/* oteui/dist/index.css —— 开关默认主题 */
+<span class="ln">2</span>.ote-switch {
+<span class="ln">3</span>    box-sizing: content-box;
+<span class="ln">4</span>    position: relative;
+<span class="ln">5</span>    width: 40px;
+<span class="ln">6</span>    height: 24px;
+<span class="ln">7</span>    display: inline-block;
+<span class="ln">8</span>    border-radius: 12px;
+<span class="ln">9</span>    border: 1px solid #dfdfdf;
+<span class="ln">10</span>    background-color: #e5e5ea;        /* 关闭状态的轨道底色 */
+<span class="ln">11</span>}
+<span class="ln">12</span>
+<span class="ln">13</span>.ote-switch::before {
+<span class="ln">14</span>    content: " ";
+<span class="ln">15</span>    background-color: #007aff;
+<span class="ln">16</span>    height: 26px;
+<span class="ln">17</span>    border-radius: 12px;
+<span class="ln">18</span>    position: absolute;
+<span class="ln">19</span>    top: -1px;
+<span class="ln">20</span>    left: -1px;
+<span class="ln">21</span>    width: 0;
+<span class="ln">22</span>    transition-property: width;
+<span class="ln">23</span>    transition-duration: 300ms;
+<span class="ln">24</span>}
+<span class="ln">25</span>
+<span class="ln">26</span>.ote-switch::after {
+<span class="ln">27</span>    content: " ";
+<span class="ln">28</span>    width: 24px;
+<span class="ln">29</span>    height: 24px;
+<span class="ln">30</span>    border-radius: 50%;
+<span class="ln">31</span>    background-color: #fff;
+<span class="ln">32</span>    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+<span class="ln">33</span>    position: absolute;
+<span class="ln">34</span>    top: 0;
+<span class="ln">35</span>    left: 0;
+<span class="ln">36</span>    transition-property: left;
+<span class="ln">37</span>    transition-duration: 300ms;
+<span class="ln">38</span>}
+<span class="ln">39</span>
+<span class="ln">40</span>.ote-switch.off::before { width: 0; }
+<span class="ln">41</span>.ote-switch.off::after  { left: 0; }
+<span class="ln">42</span>.ote-switch.on::before  { width: 42px; }   /* 铺满整条轨道 */
+<span class="ln">43</span>.ote-switch.on::after   { left: 16px; }</code></pre>
+</div>
+</div>
+
+<div class="paper" id="notes">
+  <h2><span class="idx">06</span>注意事项</h2>
+  <div class="note"><span class="ic">i</span><div><h4>样式全部来自 index.css</h4><p>OteUI 不把样式写在组件里。不引入 oteui/dist/index.css，开关只会剩下一个 40 × 24 的空盒子，看不到轨道和滑块。</p></div></div>
+  <div class="note"><span class="ic">i</span><div><h4>自带光标</h4><p>组件在根元素上设置了 cursor: pointer 与 user-select: none，列表里不需要额外处理。</p></div></div>
+  <div class="note"><span class="ic">i</span><div><h4>状态用 class 表达</h4><p>开、关分别对应根元素上的 on / off 类，覆盖默认主题时直接改这两条状态下的规则。</p></div></div>
+</div>
+
+<div class="paper" id="a11y">
+  <h2><span class="idx">07</span>无障碍说明</h2>
+  <div class="note warn"><span class="ic">!</span><div><h4>使用前请了解</h4><p>默认渲染自定义标签，未内置 role="switch" 与键盘切换。面向无障碍要求高的产品，建议在封装层补充 aria-checked、Space / Enter 键处理，或改用原生 checkbox + 同款主题类。</p></div></div>
+  <div class="pager">
+    <a href="../index.html"><span class="dir">← 返回</span><span class="name">概览</span></a>
+    <a class="next" href="radio.html"><span class="dir">下一篇 →</span><span class="name">Radio 单选</span></a>
+  </div>
+</div>
+</main>
+
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="logo"><img class="brand-logo" src="../assets/img/logo.svg" alt="OteUI"></span><span class="brand-name">OteUI</span></a>
+      <p>基于 Vue 3 的跨端组件库。默认主题开箱即用，也可以完全换成你自己的设计。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/theme.html">主题定制</a>
+      <a href="../guide/changelog.html">更新日志</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/OteUI" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/oteui" target="_blank" rel="noopener">npm</a>
+      <a href="https://github.com/handless-ui/OteUI/issues" target="_blank" rel="noopener">问题反馈</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · MIT License</span>
+    <span>OteUI v0.2.0 · Vue 3</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=1cabc9ed"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>
